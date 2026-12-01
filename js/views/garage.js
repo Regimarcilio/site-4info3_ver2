@@ -145,7 +145,8 @@ export function mount(container) {
 
   function renderStats() {
     const marcas = new Set(carros.map((c) => String(c.marca || '').toLowerCase()).filter(Boolean));
-    const valor = carros.reduce((total, c) => total + (toNumber(c.preco) ?? 0), 0);
+    const precos = carros.map((c) => toNumber(c.preco)).filter((valor) => valor !== null);
+    const valor = precos.reduce((total, preco) => total + preco, 0);
 
     stats.innerHTML = [
       statCard({
@@ -161,8 +162,8 @@ export function mount(container) {
       }),
       statCard({
         iconName: 'gauge',
-        value: formatMoney(valor),
-        label: 'valor estimado do estoque',
+        value: precos.length ? formatMoney(valor) : '—',
+        label: precos.length ? 'valor estimado do estoque' : 'sem preços cadastrados',
         tone: 'warn',
       }),
     ].join('');
